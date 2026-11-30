@@ -5,10 +5,20 @@ dependencies {
     runtimeOnly "com.badlogicgames.gdx:gdx-platform:${libs.versions.gdx.get()}:natives-desktop"
     implementation libs.slf4j.api
     runtimeOnly libs.logback.classic
+    // Forces LWJGL3 to use at least $lwjgl, currently 3.4.3, to avoid warnings on Java 25 and up.
+    constraints {
+        implementation "org.lwjgl:lwjgl:${libs.versions.lwjgl.get()}"
+        implementation "org.lwjgl:lwjgl-glfw:${libs.versions.lwjgl.get()}"
+        implementation "org.lwjgl:lwjgl-jemalloc:${libs.versions.lwjgl.get()}"
+        implementation "org.lwjgl:lwjgl-openal:${libs.versions.lwjgl.get()}"
+        implementation "org.lwjgl:lwjgl-opengl:${libs.versions.lwjgl.get()}"
+        implementation "org.lwjgl:lwjgl-stb:${libs.versions.lwjgl.get()}"
+        implementation "org.lwjgl:lwjgl-tinyfd:${libs.versions.lwjgl.get()}"
+    }
 }
 application {
     mainClass = 'com.astraltactics.desktop.DesktopLauncher'
-    applicationDefaultJvmArgs = ['--enable-native-access=ALL-UNNAMED']
+    applicationDefaultJvmArgs = ['--enable-native-access=ALL-UNNAMED', '-Dorg.lwjgl.system.memoryBackend=ffm']
 }
 // Package the same assets for Gradle run, IDE launches and installDist.
 sourceSets.main.resources.srcDir rootProject.file('assets')
