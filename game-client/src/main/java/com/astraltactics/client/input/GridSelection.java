@@ -12,6 +12,10 @@ public final class GridSelection {
         hovered = cell;
     }
 
+    public void clearHover() {
+        hovered = null;
+    }
+
     public void selectHovered() {
         hovered().ifPresentOrElse(cell -> selected = cell, () -> selected = null);
     }

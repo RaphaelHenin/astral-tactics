@@ -22,14 +22,14 @@ public record IsometricProjection(double tileWidth, double tileHeight) {
     /**
      * Each cell covers [column-.5,column+.5) × [row-.5,row+.5).
      */
-    public Cell cellAt(double x, double y, Grid grid) {
-        if (!Double.isFinite(x) || !Double.isFinite(y)) return null;
+    public Optional<Cell> cellAt(double x, double y, Grid grid) {
+        if (!Double.isFinite(x) || !Double.isFinite(y)) return Optional.empty();
         double column = x / tileWidth - y / tileHeight;
         double row = -x / tileWidth - y / tileHeight;
         // Check before conversion: no truncation or integer overflow outside the map.
         if (column < -0.5 || column >= grid.columns() - 0.5
-                || row < -0.5 || row >= grid.rows() - 0.5) return null;
-        return new Cell((int) Math.floor(column + 0.5),
-                (int) Math.floor(row + 0.5));
+                || row < -0.5 || row >= grid.rows() - 0.5) return Optional.empty();
+        return Optional.of(new Cell((int) Math.floor(column + 0.5),
+                (int) Math.floor(row + 0.5)));
     }
 }

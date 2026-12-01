@@ -53,11 +53,11 @@ public final class AstralTacticsGame extends ApplicationAdapter {
         if (x < viewport.getScreenX() || x >= viewport.getScreenX() + viewport.getScreenWidth()
                 || bottomY < viewport.getScreenY()
                 || bottomY >= viewport.getScreenY() + viewport.getScreenHeight()) {
-            selection.hover(null);
+            selection.clearHover();
             return;
         }
         viewport.unproject(pointer.set(x, y));
-        selection.hover(projection.cellAt(pointer.x, pointer.y, grid));
+        projection.cellAt(pointer.x, pointer.y, grid).ifPresentOrElse(selection::hover, selection::clearHover);
     }
 
     @Override public void render() {
