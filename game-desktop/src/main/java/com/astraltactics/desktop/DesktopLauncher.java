@@ -9,7 +9,7 @@ public final class DesktopLauncher {
     private DesktopLauncher() {
     }
 
-    public static void main(String[] args) {
+    static void main() {
         LoggerFactory.getLogger(DesktopLauncher.class).info("Starting Astral Tactics on Java {}",
                 System.getProperty("java.version"));
         var config = new Lwjgl3ApplicationConfiguration();
