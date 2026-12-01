@@ -36,3 +36,27 @@ Environnement de préparation Linux, Temurin 25.0.4.1, Gradle 9.8.1.
 ### Prochaine étape
 
 Attendre la validation de l'itération 01 avant d'ajouter personnage et déplacements.
+
+## Session 02 — 1er décembre 2026
+
+### Réalisé
+- Session 01 validée sur le poste utilisateur. Nettoyage Optional/null dans GridSelection et cellAt.
+- game-core : `Battlefield` (grille, obstacles, positions des unités), `MoveResult` (sealed :
+  `Moved` / `Rejected` avec raison), `UnitId`, `Cell.distanceTo`.
+- game-client : joueur vert, pantin rouge, obstacle gris ; un clic tente de déplacer le joueur,
+  le résultat s'affiche dans le titre de la fenêtre.
+- Tests ajoutés : `BattlefieldTest` (8), `CellTest` (1).
+
+### Vérifications réellement exécutées
+Environnement de préparation : JDK 21 (pas de JDK 25, pas de Gradle, pas de libGDX).
+- game-core compilé avec javac 21 : succès.
+- Script de contrôle jetable (hors projet) rejouant les cas obstacle, occupation, non-adjacent,
+  unité inconnue et hors grille : succès.
+
+### À valider sur le poste utilisateur
+- `gradlew clean build` : les 9 nouveaux tests JUnit n'ont pas été exécutés ici.
+- game-client non compilé ici : compilation et rendu à vérifier (voir README).
+
+### Prochaine étape
+Session 03 : recherche de chemin et budget de PM, après validation de la session 02.
+

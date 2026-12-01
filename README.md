@@ -56,6 +56,17 @@ Sous Linux : `chmod +x gradlew`, puis `./gradlew clean build` et
 7. Redimensionner en fenêtre large puis étroite : carte centrée et clics alignés.
 8. Les bandes noires ne sélectionnent aucune case.
 
+## Vérification manuelle — session 02
+
+Au lancement : joueur vert en (4, 4), pantin rouge en (4, 5), obstacle gris en (5, 4).
+Le titre affiche la dernière action.
+
+1. Cliquer (5, 4) : refusé (OBSTACLE), le joueur ne bouge pas.
+2. Cliquer (4, 5) : refusé (OCCUPIED).
+3. Cliquer une diagonale, par exemple (3, 3), ou une case à 2 pas : refusé (NOT_ADJACENT).
+4. Cliquer (3, 4) ou (4, 3) : le joueur se déplace d'une case.
+5. Cliquer hors carte : aucune action, sélection annulée.
+
 ## Hors connexion
 
 Après un build ET un lancement réussis en ligne, fermer le jeu puis essayer :

@@ -2,6 +2,9 @@ package com.astraltactics.client;
 
 import com.astraltactics.client.input.GridSelection;
 import com.astraltactics.client.rendering.IsometricProjection;
+import com.astraltactics.core.combat.Battlefield;
+import com.astraltactics.core.combat.MoveResult;
+import com.astraltactics.core.entity.UnitId;
 import com.astraltactics.core.grid.Cell;
 import com.astraltactics.core.grid.Grid;
 import com.badlogic.gdx.ApplicationAdapter;
@@ -15,20 +18,43 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 
+import java.util.Set;
+
 public final class AstralTacticsGame extends ApplicationAdapter {
+    private static final UnitId PLAYER = new UnitId(1);
+    private static final UnitId DUMMY = new UnitId(2);
     private final Grid grid = new Grid(10, 10);
+    private final Battlefield battlefield = newBattlefield(grid);
     private final IsometricProjection projection = new IsometricProjection(96, 48);
     private final GridSelection selection = new GridSelection();
     private final Vector2 pointer = new Vector2();
     private final Color normal = new Color(0.16f, 0.23f, 0.30f, 1);
     private final Color hovered = new Color(0.25f, 0.65f, 0.75f, 1);
     private final Color selected = new Color(0.95f, 0.65f, 0.20f, 1);
+    private final Color obstacle = new Color(0.30f, 0.27f, 0.27f, 1);
+    private final Color playerColor = new Color(0.40f, 0.85f, 0.50f, 1);
+    private final Color dummyColor = new Color(0.85f, 0.30f, 0.30f, 1);
     private ShapeRenderer shapes;
     private FitViewport viewport;
     private String lastTitle = "";
+    private String lastAction = "aucune";
 
     private static String label(Cell cell) {
         return "(" + cell.column() + ", " + cell.row() + ")";
+    }
+
+    private static Battlefield newBattlefield(Grid grid) {
+        var battlefield = new Battlefield(grid, Set.of(new Cell(5, 4)));
+        battlefield.place(PLAYER, new Cell(4, 4));
+        battlefield.place(DUMMY, new Cell(4, 5));
+        return battlefield;
+    }
+
+    private void movePlayerTo(Cell target) {
+        lastAction = switch (battlefield.move(PLAYER, target)) {
+            case MoveResult.Moved moved -> "déplacé en " + label(moved.to());
+            case MoveResult.Rejected rejected -> "refusé (" + rejected.reason() + ")";
+        };
     }
 
     @Override
@@ -44,6 +70,7 @@ public final class AstralTacticsGame extends ApplicationAdapter {
                 if (button != Input.Buttons.LEFT) selection.clearHover();
                 updateHover(x, y);
                 selection.selectHovered();
+                selection.selected().ifPresent(AstralTacticsGame.this::movePlayerTo);
                 return true;
             }
         });
@@ -72,7 +99,8 @@ public final class AstralTacticsGame extends ApplicationAdapter {
             for (int column = 0; column < grid.columns(); column++) {
                 var cell = new Cell(column, row);
                 shapes.setColor(selection.selected().filter(cell::equals).isPresent() ? selected
-                        : selection.hovered().filter(cell::equals).isPresent() ? hovered : normal);
+                        : selection.hovered().filter(cell::equals).isPresent() ? hovered
+                        : battlefield.isObstacle(cell) ? obstacle : normal);
                 diamond(cell, true);
             }
         }
@@ -83,12 +111,22 @@ public final class AstralTacticsGame extends ApplicationAdapter {
             for (int column = 0; column < grid.columns(); column++) diamond(new Cell(column, row), false);
         }
         shapes.end();
+        shapes.begin(ShapeRenderer.ShapeType.Filled);
+        battlefield.units().forEach((id, cell) -> unit(cell, id.equals(PLAYER) ? playerColor : dummyColor));
+        shapes.end();
         String title = "Astral Tactics | Survol : " + selection.hovered().map(AstralTacticsGame::label).orElse("aucune")
-                + " | Selection : " + selection.selected().map(AstralTacticsGame::label).orElse("aucune");
+                + " | Selection : " + selection.selected().map(AstralTacticsGame::label).orElse("aucune")
+                + " | Action : " + lastAction;
         if (!title.equals(lastTitle)) {
             Gdx.graphics.setTitle(title);
             lastTitle = title;
         }
+    }
+
+    private void unit(Cell cell, Color color) {
+        var center = projection.center(cell);
+        shapes.setColor(color);
+        shapes.ellipse((float) center.x() - 18, (float) center.y() - 9, 36, 24);
     }
 
     private void diamond(Cell cell, boolean filled) {

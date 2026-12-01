@@ -34,6 +34,15 @@ après le contexte OpenGL puis libéré dans dispose. La caméra est orthographi
 avec un FitViewport 1200×800. La carte reste centrée lors du redimensionnement.
 Le clic hors carte annule la sélection ; l'orange a priorité sur le cyan.
 
+## Règles de déplacement — session 02
+
+`Battlefield` (game-core/combat) porte l'état des règles : grille, obstacles, positions.
+Les unités sont identifiées par `UnitId`, pas par leur position. Un déplacement est un pas
+orthogonal vers une case libre. `move` renvoie un `MoveResult` scellé : `Moved` ou
+`Rejected(Reason)`. Un refus ne modifie jamais l'état. L'ordre des unités est celui
+du placement, donc déterministe. Le client ne contient aucune règle : il demande et affiche.
+Les PM, le chemin et l'identité des tours arriveront aux sessions 03 à 05.
+
 ## Évolution
 
 Composition simple, sans ECS au départ. Réévaluer après un besoin réel de traitement
