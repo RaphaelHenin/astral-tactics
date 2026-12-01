@@ -32,7 +32,7 @@ libGDX appelle create, resize, render et dispose. render redessine l'état coura
 la sélection change au clic, pas selon le delta temporel. ShapeRenderer est créé
 après le contexte OpenGL puis libéré dans dispose. La caméra est orthographique,
 avec un FitViewport 1200×800. La carte reste centrée lors du redimensionnement.
-Le clic hors carte conserve la sélection ; l'orange a priorité sur le cyan.
+Le clic hors carte annule la sélection ; l'orange a priorité sur le cyan.
 
 ## Évolution
 

@@ -4,6 +4,7 @@ import com.astraltactics.core.grid.Cell;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GridSelectionTest {
@@ -18,14 +19,21 @@ class GridSelectionTest {
     }
 
     @Test
-    void leavingMapAndClickingOutsidePreservesSelection() {
+    void clickingOutsideMapClearsSelection() {
         var state = new GridSelection();
         var cell = new Cell(9, 9);
         state.hover(cell);
         state.selectHovered();
-        state.hover(null);
+        state.clearHover();
         state.selectHovered();
         assertTrue(state.hovered().isEmpty());
         assertTrue(state.selected().isEmpty());
+    }
+
+    @Test
+    void hoverRejectsNull() {
+        var gridSelection = new GridSelection();
+        assertThrows(NullPointerException.class, () -> gridSelection.hover(null));
+        assertTrue(gridSelection.hovered().isEmpty());
     }
 }
