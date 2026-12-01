@@ -47,7 +47,7 @@ Sous Linux : `chmod +x gradlew`, puis `./gradlew clean build` et
 3. Cliquer : case orange, sélection persistante après déplacement de la souris.
 4. Cliquer une autre case : une seule sélection orange.
 5. Vérifier les quatre coins : (0,0) en haut, (9,9) en bas, (9,0) à droite, (0,9) à gauche.
-6. Sortir de la carte puis cliquer : aucun survol, sélection conservée.
+6. Sortir de la carte puis cliquer : aucun survol, sélection annulée.
 7. Redimensionner en fenêtre large puis étroite : carte centrée et clics alignés.
 8. Les bandes noires ne sélectionnent aucune case.
 
