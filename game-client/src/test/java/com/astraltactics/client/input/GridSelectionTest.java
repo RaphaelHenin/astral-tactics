@@ -2,10 +2,13 @@ package com.astraltactics.client.input;
 
 import com.astraltactics.core.grid.Cell;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GridSelectionTest {
-    @Test void hoverDoesNotSelectUntilClick() {
+    @Test
+    void hoverDoesNotSelectUntilClick() {
         var state = new GridSelection();
         var cell = new Cell(3, 4);
         state.hover(cell);
@@ -13,7 +16,9 @@ class GridSelectionTest {
         state.selectHovered();
         assertEquals(cell, state.selected().orElseThrow());
     }
-    @Test void leavingMapAndClickingOutsidePreservesSelection() {
+
+    @Test
+    void leavingMapAndClickingOutsidePreservesSelection() {
         var state = new GridSelection();
         var cell = new Cell(9, 9);
         state.hover(cell);

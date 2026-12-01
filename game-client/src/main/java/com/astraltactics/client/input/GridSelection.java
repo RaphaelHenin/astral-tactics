@@ -1,9 +1,12 @@
 package com.astraltactics.client.input;
 
 import com.astraltactics.core.grid.Cell;
+
 import java.util.Optional;
 
-/** UI state, not combat state. Clicking outside the map preserves selection. */
+/**
+ * UI state, not combat state. Clicking outside the map preserves selection.
+ */
 public final class GridSelection {
     private Cell hovered = null;
     private Cell selected = null;

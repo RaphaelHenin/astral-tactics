@@ -3,11 +3,13 @@
 Prototype desktop Java 25 / libGDX : grille isométrique 10×10, survol et sélection.
 
 ## Prérequis
+
 JDK 25 complet, JAVA_HOME vers le JDK, Git. IntelliJ avec Project SDK et Gradle JVM
 sur le JDK 25, distribution Gradle réglée sur Wrapper. Pas d'installation globale de Gradle.
 Connexion requise au premier build pour la distribution Gradle et Maven Central.
 
 ## Import dans le dépôt Windows existant
+
 Extraire le ZIP dans un dossier temporaire distinct du dépôt, puis lancer dans PowerShell :
 
 ```powershell
@@ -21,6 +23,7 @@ Si la politique PowerShell bloque le script, ouvrir le script pour le vérifier 
 pour cette seule invocation, sans modifier la politique permanente.
 
 ## Compiler et lancer — PowerShell
+
 Depuis le dépôt :
 
 ```powershell
@@ -30,6 +33,7 @@ Depuis le dépôt :
 ```
 
 ## Compiler et lancer — MSYS2 UCRT64 / Git Bash
+
 Depuis ~/Documents/games/astral-tactics :
 
 ```bash
@@ -42,6 +46,7 @@ Sous Linux : `chmod +x gradlew`, puis `./gradlew clean build` et
 `./gradlew :game-desktop:run`. Pilote OpenGL et environnement graphique nécessaires.
 
 ## Vérification manuelle
+
 1. La fenêtre affiche 100 losanges ; la carte entière est visible.
 2. Survoler : case cyan ; coordonnées dans le titre, entre 0 et 9.
 3. Cliquer : case orange, sélection persistante après déplacement de la souris.
@@ -52,6 +57,7 @@ Sous Linux : `chmod +x gradlew`, puis `./gradlew clean build` et
 8. Les bandes noires ne sélectionnent aucune case.
 
 ## Hors connexion
+
 Après un build ET un lancement réussis en ligne, fermer le jeu puis essayer :
 
 ```powershell
@@ -65,6 +71,7 @@ version de dépendance peut nécessiter un nouveau téléchargement. Conserver l
 le projet et le cache Gradle ; ne pas purger ce cache avant un trajet.
 
 ## Sources à lire
+
 - game-core/.../grid/Cell.java et Grid.java : domaine sans libGDX.
 - game-client/.../rendering/IsometricProjection.java : projection et picking.
 - game-client/.../input/GridSelection.java : état de sélection testable.

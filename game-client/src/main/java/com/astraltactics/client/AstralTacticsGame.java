@@ -39,8 +39,9 @@ public final class AstralTacticsGame extends ApplicationAdapter {
         camera.position.set(0, -216, 0);
         viewport.update(Gdx.graphics.getWidth(), Gdx.graphics.getHeight(), false);
         Gdx.input.setInputProcessor(new InputAdapter() {
-            @Override public boolean touchDown(int x, int y, int pointerIndex, int button) {
-                if (button != Input.Buttons.LEFT) return false;
+            @Override
+            public boolean touchDown(int x, int y, int pointerIndex, int button) {
+                if (button != Input.Buttons.LEFT) selection.clearHover();
                 updateHover(x, y);
                 selection.selectHovered();
                 return true;
@@ -60,7 +61,8 @@ public final class AstralTacticsGame extends ApplicationAdapter {
         projection.cellAt(pointer.x, pointer.y, grid).ifPresentOrElse(selection::hover, selection::clearHover);
     }
 
-    @Override public void render() {
+    @Override
+    public void render() {
         updateHover(Gdx.input.getX(), Gdx.input.getY());
         ScreenUtils.clear(0.055f, 0.075f, 0.11f, 1);
         viewport.apply();
@@ -104,11 +106,13 @@ public final class AstralTacticsGame extends ApplicationAdapter {
         }
     }
 
-    @Override public void resize(int width, int height) {
+    @Override
+    public void resize(int width, int height) {
         if (width > 0 && height > 0) viewport.update(width, height, false);
     }
 
-    @Override public void dispose() {
+    @Override
+    public void dispose() {
         Gdx.input.setInputProcessor(null);
         shapes.dispose();
     }

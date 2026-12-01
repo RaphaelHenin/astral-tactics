@@ -6,7 +6,8 @@ import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
 import org.slf4j.LoggerFactory;
 
 public final class DesktopLauncher {
-    private DesktopLauncher() { }
+    private DesktopLauncher() {
+    }
 
     public static void main(String[] args) {
         LoggerFactory.getLogger(DesktopLauncher.class).info("Starting Astral Tactics on Java {}",
